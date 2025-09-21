@@ -1,11 +1,12 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<stdbool.h>
 
 
 int IfList(int *list);
 
 
-void RemoveElement(int *list, int *size, int *capacity){
+void RemoveElement(int **list, int *size, int *capacity){
     int i;
     puts("Enter the index of the element which is to be deleted: ");
     scanf("%d",&i);
@@ -14,14 +15,14 @@ void RemoveElement(int *list, int *size, int *capacity){
         return;
     }
     for(;i<*capacity-1;i++){
-        list[i]=list[i+1];
+        *list[i]=*list[i+1];
     }
     (*capacity)--;
     if(*capacity <= *size/2){
-        list = realloc(list, *capacity);
+        *list = realloc(*list,(*capacity)*sizeof(int));
     }
     if(!*capacity){
-        list = NULL;
+        *list = NULL;
     }
     puts("Element successfully removed.");
 }
@@ -39,7 +40,7 @@ void menu(){
 }
 
 
-void ShrinkList(int *list, int *size, int *capacity){
+void ShrinkList(int **list, int *size, int *capacity){
     int count;
     puts("By how many elements should the list shrink: ");
     scanf("%d",&count);
@@ -47,11 +48,11 @@ void ShrinkList(int *list, int *size, int *capacity){
         printf("You can shrink the list by %d elements.",*capacity);
         return;
     }
-    list = realloc(list, *capacity-count);
+    *list = realloc(*list, (*capacity-count)*sizeof(int));
     *capacity -= count;
     *size = *capacity;
     if(!*capacity){
-        list = NULL;
+        *list = NULL;
     }
     puts("List successfully shrunk.");
 }
@@ -72,18 +73,18 @@ int* CreateList(int n){
 }
 
 
-void InsertElement(int *list, int *size, int *capacity){
-    if(!IfList(list)){
+void InsertElement(int **list, int *size, int *capacity){
+    if(!IfList(*list)){
         return;
     }
     if(*size==*capacity){
-        list = realloc(list, *size*2);
+        *list = realloc(*list, *size*2*sizeof(int));
         *size *= 2;
     }
     int var;
     puts("Enter the value to be inserted: ");
     scanf("%d",&var);
-    list[*capacity]=var;
+    *list[*capacity]=var;
     (*capacity)++;
     puts("Element inserted.");
 }
@@ -103,7 +104,7 @@ int main(void){
     int size = 0;
     int capacity = 0; 
     printf("Welcome to my dynamic array project!\n");
-    while(1){
+    while(true){
         menu();
         printf("\nEnter you choice: ");
         int choice; 
@@ -119,7 +120,7 @@ int main(void){
                 list = CreateList(size);
                 break;
             case 2:
-                InsertElement(list, &size, &capacity);
+                InsertElement(&list, &size, &capacity);
                 break;
             case 3:
                 if(!IfList(list)){
@@ -138,14 +139,13 @@ int main(void){
                 if(!IfList(list)){
                     break;
                 }
-                RemoveElement(list, &size, &capacity);
+                RemoveElement(&list, &size, &capacity);
                 break;
             case 5:
-                if(!IfList(list)){
-    
+                if(!IfList(list)){    
                     break;
                 }
-                ShrinkList(list, &size, &capacity);
+                ShrinkList(&list, &size, &capacity);
                 break;
             case 6:
                 if(!IfList(list)){
