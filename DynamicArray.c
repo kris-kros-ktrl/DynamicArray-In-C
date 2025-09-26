@@ -14,15 +14,17 @@ void RemoveElement(int **list, int *capacity, int *size){
         puts("Array index out of bounds.");
         return;
     }
-    for(;i<*size-1;i++){
-        *list[i]=*list[i+1];
+    for(;i<(*size)-1;i++){
+        (*list)[i]=(*list)[i+1];
     }
-    (*size)--;
-    if(*size <= *capacity/2){
-        *list = realloc(*list,(*size)*sizeof(int));
-    }
-    if(!*size){
+    (*size)--; 
+    if(!(*size)){
         *list = NULL;
+        *capacity = *size;
+    }
+    else if(*size <= *capacity/2){
+        *list = realloc(*list,(*size)*sizeof(int));
+        *capacity = *size;
     }
     puts("Element successfully removed.");
 }
@@ -48,12 +50,16 @@ void ShrinkList(int **list, int *capacity, int *size){
         printf("You can shrink the list by %d elements.",*size);
         return;
     }
-    *list = realloc(*list, (*size-count)*sizeof(int));
-    *size -= count;
-    *capacity = *size;
-    if(!*size){
+    if(count == *size){
         *list = NULL;
+        *size = 0;
+        *capacity = 0;
     }
+    else{   
+        *list = realloc(*list, (*size-count)*sizeof(int));
+        *size -= count;
+        *capacity = *size;
+    } 
     puts("List successfully shrunk.");
 }
 
@@ -78,24 +84,24 @@ void InsertElement(int **list, int *capacity, int *size){
         return;
     }
     if(*capacity==*size){
-        *list = realloc(*list, *capacity*2*sizeof(int));
+        *list = realloc(*list, (*capacity)*2*sizeof(int));
         *capacity *= 2;
     }
     int var;
     puts("Enter the value to be inserted: ");
     scanf("%d",&var);
-    *list[*size]=var;
+    (*list)[*size]=var;
     (*size)++;
     puts("Element inserted.");
 }
 
 
-int IfList(int *list){
+bool IfList(int *list){
     if(!list){
         puts("The list does not exist.");
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 
