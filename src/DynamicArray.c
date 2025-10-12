@@ -7,26 +7,7 @@ int IfList(int *list);
 
 
 void RemoveElement(int **list, int *capacity, int *size){
-    int i;
-    puts("Enter the index of the element which is to be deleted: ");
-    scanf("%d",&i);
-    if(i >= *size || i < 0){
-        puts("Array index out of bounds.");
-        return;
-    }
-    for(;i<(*size)-1;i++){
-        (*list)[i]=(*list)[i+1];
-    }
-    (*size)--; 
-    if(!(*size)){
-        *list = NULL;
-        *capacity = *size;
-    }
-    else if(*size <= *capacity/2){
-        *list = realloc(*list,(*size)*sizeof(int));
-        *capacity = *size;
-    }
-    puts("Element successfully removed.");
+    
 }
 
 
@@ -108,9 +89,10 @@ bool IfList(int *list){
 int main(void){
     int *list = NULL;
     int capacity = 0;
-    int size = 0; 
+    int size = 0;
+    bool exit = false;
     printf("Welcome to my dynamic array project!\n");
-    while(true){
+    while(!exit){
         menu();
         printf("\nEnter you choice: ");
         int choice; 
@@ -161,13 +143,13 @@ int main(void){
                 list = NULL;
                 break;
             case 7:
-                goto exit;
+                exit = true;
+                break;
             default:
                 puts("Enter a valid choice (1-7) ");
                 break;
         }
     }
-    exit:
     puts("Thank you for using my program");
     puts("Made by the Kommissioner/kris-kros-ktrl");
     free(list);
